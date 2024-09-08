@@ -459,3 +459,23 @@ textarea {
         padding: 1vw 5vw; /* Adjust padding */
     }
 }
+
+#download { /*the same design of id button*/
+    width: 100%;
+    min-width: fit-content;
+    padding: 8px;
+    background-color: #e4e2e3;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 22px;
+    color: #605257;
+    font-weight: 600;
+    font-family: 'Signika', sans-serif;
+    word-wrap: break-word;
+}
+
+#download:hover {
+    background-color: #d8d5d6;
+}
