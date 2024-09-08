@@ -128,14 +128,14 @@ func renderError(w http.ResponseWriter, status int) {
 }
 
 func ExportFile(content string) error {
-	// Create or truncate the file
+	// Create the file
 	file, err := os.Create("output.txt")
 	if err != nil {
 		return err
 	}
 	defer file.Close()
 
-	// Write the content to the file
+	// Writing the content to the file
 	_, err = file.WriteString(content)
 	if err != nil {
 		return err
