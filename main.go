@@ -1,11 +1,13 @@
 package main
 
 import (
-	"ascii-art-web/asciiart"
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"strings"
+
+	"ascii-art-web/asciiart"
 )
 
 // Preloaded templates map
@@ -85,6 +87,12 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	result := asciiart.GenerateAsciiArt(text, Lresult)
 
+	err = ExportFile( result)
+	if err != nil {
+		renderError(w, http.StatusInternalServerError)
+		return
+	}
+
 	data := Data{
 		Text:   text,
 		Result: result,
@@ -117,4 +125,21 @@ func renderError(w http.ResponseWriter, status int) {
 	}
 	w.WriteHeader(status)
 	renderTemplate(w, "error.html", data)
+}
+
+func ExportFile(content string) error {
+	// Create or truncate the file
+	file, err := os.Create("output.txt")
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	// Write the content to the file
+	_, err = file.WriteString(content)
+	if err != nil {
+		return err
+	}
+
+	return nil
 }
