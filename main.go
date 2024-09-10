@@ -111,14 +111,14 @@ func downloadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Get the stored result
-	result, ok := sessionResults[resultID]
-	if !ok {
+	result, error := sessionResults[resultID]
+	if !error {
 		renderError(w, http.StatusNotFound) // Not found if result doesn't exist
 		return
 	}
 
 	// Set headers to prompt file download
-	w.Header().Set("Content-Disposition", "attachment; filename=ascii_art_output.txt")
+	w.Header().Set("Content-Disposition", "attachment; filename=output.txt")
 	w.Header().Set("Content-Type", "text/plain")
 	w.WriteHeader(http.StatusOK)
 
