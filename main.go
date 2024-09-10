@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"ascii-art-web/asciiart"
@@ -120,6 +121,7 @@ func downloadHandler(w http.ResponseWriter, r *http.Request) {
 	// Set headers to prompt file download
 	w.Header().Set("Content-Disposition", "attachment; filename=output.txt")
 	w.Header().Set("Content-Type", "text/plain")
+	w.Header().Set("Content-Length", strconv.Itoa(len(result)))
 	w.WriteHeader(http.StatusOK)
 
 	_, err := w.Write([]byte(result))
