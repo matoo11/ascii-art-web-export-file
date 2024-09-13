@@ -1,6 +1,3 @@
-Here’s a different version for your README:
-
----
 
 # ASCII Art Web Export
 
