@@ -47,8 +47,7 @@ Any potential errors (e.g., invalid input, server issues) are captured and displ
 ## Project Structure
 - `main.go`: The entry point of the application containing route definitions and core server logic.
 - `templates/`: Contains the HTML templates for the web interface.
-- `static/`: Contains static files (CSS, JavaScript).
-- `handlers/`: Includes the logic for HTTP requests and response handling.
+- `static/`: Contains static files (CSS).
 
 ## Development Notes
 - The project is designed using Go’s idiomatic practices, with clear separation between logic and templates.
